@@ -36,7 +36,7 @@ const SKILLS = [
 
 export function Skills() {
   return (
-    <section id="skills" className="relative border-b border-line bg-obsidian py-28 md:py-36">
+    <section id="skills" tabIndex={-1} className="relative border-b border-line bg-obsidian py-28 md:py-36">
       <div className="mx-auto max-w-wide px-5 md:px-10">
         <SectionHeading
           index="02"

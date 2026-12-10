@@ -31,6 +31,7 @@ export function BlogCard({
 }: BlogCardProps) {
   return (
     <motion.article
+      data-entrance
       initial={{ opacity: 0, y: 32 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-10% 0px' }}
@@ -59,7 +60,7 @@ export function BlogCard({
           <div className="absolute inset-0 z-10 bg-lime/5 mix-blend-overlay" />
           <img
             src={image}
-            alt={title}
+            alt=""
             loading="lazy"
             decoding="async"
             className="h-full w-full object-cover opacity-90 grayscale-[35%] transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"

@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { useLenis } from './lib/useLenis';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -9,18 +11,23 @@ import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { Blog } from './components/Blog';
 import { blogPosts } from './data/blogPosts';
+import { educationalRobotRepo } from './content/identity';
 import type { Project } from './components/ProjectCard';
 
 function App() {
   useLenis();
+  useEffect(() => {
+    document.documentElement.classList.add('portfolio-ready');
+    return () => document.documentElement.classList.remove('portfolio-ready');
+  }, []);
 
   const projects: Project[] = [
     {
       title: 'Educational Robot',
-      description: 'Affordable educational robotics platform for teaching programming to children aged 7-12. Features ESP32-based hardware, Flutter mobile app with visual block programming, and autonomous navigation using enhanced E-Bug algorithm.',
+      description: 'An educational robotics prototype with ESP32 firmware, a Flutter mobile app for visual block programming, and Bluetooth control.',
       image: 'https://www.dubai-sms.com/wp-content/uploads/2024/05/Is-Educational-Robotics-The-Future-of-Education3.jpg',
       technologies: ['ESP32', 'Flutter', 'Arduino', 'Bluetooth LE', 'Computer Vision', 'PlatformIO'],
-      repoUrl: 'https://github.com/MohamedAymanOuchker/educational-robot',
+      repoUrl: educationalRobotRepo,
     },
     {
       title: 'RoboSense',
@@ -43,10 +50,10 @@ function App() {
       technologies: ['ROS', 'Python', 'Computer Vision', 'Deep Learning'],
     },
     {
-      title: 'AI-Powered Face Detection',
-      description: 'Real-time face detection and emotion recognition system using custom-trained neural networks. Achieves 98% accuracy with optimized inference for edge devices.',
+      title: 'Face Detection',
+      description: 'Face detection and recognition project using Python and OpenCV.',
       image: 'https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=800',
-      technologies: ['Python', 'TensorFlow', 'OpenCV', 'Edge AI'],
+      technologies: ['Python', 'OpenCV'],
       repoUrl: 'https://github.com/MohamedAymanOuchker/Face-detection',
     },
     {
@@ -93,19 +100,22 @@ function App() {
   ];
 
   return (
-    <div className="grain relative min-h-screen bg-void text-ink">
-      <Navbar />
-      <main>
-        <Hero />
-        <Marquee />
-        <About />
-        <Skills />
-        <Projects projects={projects} />
-        <Blog posts={blogPosts} />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="grain relative min-h-screen bg-void text-ink">
+        <a href="#main-content" className="sr-only z-[60] bg-lime p-3 text-void focus:not-sr-only focus:fixed focus:left-2 focus:top-2">Skip to content</a>
+        <Navbar />
+        <main id="main-content" tabIndex={-1}>
+          <Hero />
+          <Marquee />
+          <About />
+          <Skills />
+          <Projects projects={projects} />
+          <Blog posts={blogPosts} />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }
 

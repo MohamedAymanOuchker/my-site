@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { BlogCard, type BlogPost } from './BlogCard';
 import { BlogModal } from './BlogModal';
 import { SectionHeading } from './Reveal';
@@ -10,12 +10,13 @@ export function Blog({ posts }: { posts: BlogPost[] }) {
   const [selected, setSelected] = useState<BlogPost | null>(null);
   const [expanded, setExpanded] = useState(false);
 
+  const closePost = useCallback(() => setSelected(null), []);
   if (!posts || posts.length === 0) return null;
 
   const visible = expanded ? posts : posts.slice(0, INITIAL_VISIBLE);
 
   return (
-    <section id="blog" className="relative border-b border-line bg-void py-28 md:py-36">
+    <section id="blog" tabIndex={-1} className="relative border-b border-line bg-void py-28 md:py-36">
       <div className="mx-auto max-w-wide px-5 md:px-10">
         <SectionHeading
           index="04"
@@ -46,7 +47,7 @@ export function Blog({ posts }: { posts: BlogPost[] }) {
         )}
       </div>
 
-      <BlogModal post={selected} onClose={() => setSelected(null)} />
+      <BlogModal post={selected} onClose={closePost} />
     </section>
   );
 }

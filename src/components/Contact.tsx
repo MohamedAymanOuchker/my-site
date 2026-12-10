@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import emailjs from 'emailjs-com';
 import { Github, Linkedin, Mail, SquareArrowOutUpRight } from 'lucide-react';
+import { githubUrl, linkedInUrl } from '../content/identity';
 import { Reveal } from './Reveal';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 const SOCIALS = [
-  { icon: Github, href: 'https://github.com/MohamedAymanOuchker', label: 'GitHub' },
-  { icon: Linkedin, href: 'https://www.linkedin.com/in/mohamed-ayman-ouchker/', label: 'LinkedIn' },
+  { icon: Github, href: githubUrl, label: 'GitHub' },
+  { icon: Linkedin, href: linkedInUrl, label: 'LinkedIn' },
   { icon: Mail, href: 'mailto:ayman.ouchker@outlook.com', label: 'Email' },
   {
     icon: SquareArrowOutUpRight,
@@ -49,7 +50,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="relative bg-obsidian py-28 md:py-36">
+    <section id="contact" tabIndex={-1} className="relative bg-obsidian py-28 md:py-36">
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-50" />
       <div className="relative mx-auto max-w-wide px-5 md:px-10">
         <div className="grid gap-16 lg:grid-cols-[1fr_1fr] lg:gap-24">
@@ -94,7 +95,7 @@ export function Contact() {
 
           {/* Right: form */}
           <Reveal delay={0.1}>
-            <form onSubmit={handleSubmit} className="flex flex-col gap-6" noValidate>
+            <form data-js-form onSubmit={handleSubmit} className="flex flex-col gap-6" noValidate>
               <div className="flex flex-col gap-2">
                 <label
                   htmlFor="email"

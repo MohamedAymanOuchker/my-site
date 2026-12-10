@@ -24,14 +24,14 @@ A modern, interactive 3D portfolio website built to showcase robotics, AI, and s
 
 ### Prerequisites
 
-- Node.js (v18+ recommended)
-- npm or yarn
+- Node.js 22 (matches the Pages workflow)
+- npm
 
 ### Installation
 
 1. Install dependencies:
    ```bash
-   npm install
+   npm ci
    ```
 2. Start the development server:
    ```bash
@@ -41,6 +41,13 @@ A modern, interactive 3D portfolio website built to showcase robotics, AI, and s
    ```bash
    npm run build
    ```
+
+## GitHub Pages
+
+The Vite workflow publishes `dist/` under `/my-site/`. It generates the homepage,
+Educational Robot detail, custom 404, sitemap and social preview alongside the client bundle.
+In Settings → Pages, use **GitHub Actions** as the source. Run `npm run preview` to inspect the
+local build, and verify HTTP error status on GitHub Pages after an approved release.
 
 ## 📄 License
 

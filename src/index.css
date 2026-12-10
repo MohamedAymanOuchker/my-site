@@ -102,3 +102,25 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Keep prerendered content readable before React has initialized motion. */
+html:not(.portfolio-ready) [data-entrance] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+html:not(.portfolio-ready) [data-js-form] {
+  display: none;
+}
+
+#main-content,
+main section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-entrance] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -16,6 +16,7 @@ export function Reveal({ children, className, delay = 0, y = 28, once = true }: 
   return (
     <motion.div
       className={className}
+      data-entrance
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once, margin: '-12% 0px -12% 0px' }}

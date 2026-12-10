@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react';
 import { useEffect } from 'react';
 import Lenis from 'lenis';
 
@@ -38,14 +39,19 @@ export function useLenis() {
   }, []);
 }
 
-/** Smooth-scroll to a selector, falling back to native when Lenis is off. */
-export function scrollToId(id: string) {
+export function navigateToSection(event: MouseEvent<HTMLAnchorElement>) {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const hash = event.currentTarget.hash;
+  const target = document.getElementById(hash.slice(1));
+  if (!target) return;
+
+  event.preventDefault();
+  if (window.location.hash !== hash) window.history.pushState(null, '', hash);
+  target.focus({ preventScroll: true });
   const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
-  const el = document.querySelector(id);
-  if (!el) return;
   if (lenis) {
-    lenis.scrollTo(el as HTMLElement, { offset: -72, duration: 1.2 });
+    lenis.scrollTo(target, { duration: 1.2 });
   } else {
-    el.scrollIntoView({ behavior: 'smooth' });
+    target.scrollIntoView();
   }
 }

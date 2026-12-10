@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useModalFocus } from '../lib/useModalFocus';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
@@ -6,36 +6,13 @@ import type { BlogPost } from './BlogCard';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-interface LenisLike {
-  stop: () => void;
-  start: () => void;
-}
-
 interface BlogModalProps {
   post: BlogPost | null;
   onClose: () => void;
 }
 
 export function BlogModal({ post, onClose }: BlogModalProps) {
-  useEffect(() => {
-    if (!post) return;
-
-    const lenis = (window as unknown as { __lenis?: LenisLike }).__lenis;
-    lenis?.stop();
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = prevOverflow;
-      lenis?.start();
-    };
-  }, [post, onClose]);
+  const dialog = useModalFocus(Boolean(post), onClose);
 
   return (
     <AnimatePresence>
@@ -56,6 +33,7 @@ export function BlogModal({ post, onClose }: BlogModalProps) {
 
           {/* dialog */}
           <motion.div
+            ref={dialog}
             role="dialog"
             aria-modal="true"
             aria-label={post.title}
@@ -68,7 +46,6 @@ export function BlogModal({ post, onClose }: BlogModalProps) {
             <button
               onClick={onClose}
               aria-label="Close"
-              autoFocus
               className="absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center border border-line bg-void/60 text-muted backdrop-blur transition-colors hover:border-lime/40 hover:text-lime"
             >
               <X className="h-4 w-4" strokeWidth={1.5} />
@@ -81,7 +58,7 @@ export function BlogModal({ post, onClose }: BlogModalProps) {
                   <div className="absolute inset-0 z-10 bg-lime/5 mix-blend-overlay" />
                   <img
                     src={post.image}
-                    alt={post.title}
+                    alt=""
                     className="h-full w-full object-cover opacity-90"
                   />
                 </div>
@@ -92,9 +69,9 @@ export function BlogModal({ post, onClose }: BlogModalProps) {
                   <span className="mb-4 block font-mono text-[11px] uppercase tracking-mono text-lime">
                     {post.date}
                   </span>
-                  <h1 className="font-display text-3xl font-bold text-ink md:text-4xl lg:text-5xl text-balance">
+                  <h2 className="font-display text-3xl font-bold text-ink md:text-4xl lg:text-5xl text-balance">
                     {post.title}
-                  </h1>
+                  </h2>
                   <div className="mt-8 flex flex-wrap justify-center gap-2">
                     {post.tags.map((tag) => (
                       <span

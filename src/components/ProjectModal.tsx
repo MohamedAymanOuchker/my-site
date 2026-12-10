@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useModalFocus } from '../lib/useModalFocus';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowUpRight, Github, Star, GitFork, Eye, CircleDot, History, Scale } from 'lucide-react';
 import type { Project } from './ProjectCard';
@@ -6,11 +6,6 @@ import { useGitHubRepo, type RepoStats, type LanguageSlice } from '../lib/useGit
 import { langColor } from '../lib/languageColors';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-
-interface LenisLike {
-  stop: () => void;
-  start: () => void;
-}
 
 interface ProjectModalProps {
   project: Project | null;
@@ -112,26 +107,7 @@ function PanelSkeleton() {
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
   const { stats, languages, loading, error } = useGitHubRepo(project?.repoUrl);
 
-  // Lock page scroll (and pause Lenis) while open; close on Escape.
-  useEffect(() => {
-    if (!project) return;
-
-    const lenis = (window as unknown as { __lenis?: LenisLike }).__lenis;
-    lenis?.stop();
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = prevOverflow;
-      lenis?.start();
-    };
-  }, [project, onClose]);
+  const dialog = useModalFocus(Boolean(project), onClose);
 
   return (
     <AnimatePresence>
@@ -152,6 +128,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
           {/* dialog */}
           <motion.div
+            ref={dialog}
             role="dialog"
             aria-modal="true"
             aria-label={project.title}
@@ -164,7 +141,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             <button
               onClick={onClose}
               aria-label="Close"
-              autoFocus
               className="absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center border border-line bg-void/60 text-muted backdrop-blur transition-colors hover:border-lime/40 hover:text-lime"
             >
               <X className="h-4 w-4" strokeWidth={1.5} />
@@ -179,7 +155,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 <div className="absolute inset-0 z-10 bg-lime/5 mix-blend-overlay" />
                 <img
                   src={project.image}
-                  alt={project.title}
+                  alt=""
                   className="h-full w-full object-cover opacity-90"
                 />
               </div>
